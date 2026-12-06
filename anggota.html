@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Oswald:wght@500;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<title>Anggota Aktif – PALASENA</title></head>
+<body>
+
+<div class="top">
+    <header class="navwrap">
+    <div class="navbar glass">
+      <a class="brandrow" href="/dashboard.html" aria-label="Ke dashboard"><img class="logo-s" src="/logo.png" alt=""><span class="brand-s">PALASENA</span></a>
+      <nav class="nav">
+        <a class="nav-link active" href="/anggota.html">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4 4.5"/></svg><span>Anggota</span>
+        </a>
+      <a class="nav-link" href="/notulensi.html"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Notulensi</span></a></nav>
+      <div class="acts"><button type="button" class="icon-btn" data-theme-btn></button><div id="akunmount" class="akun-wrap"></div></div>
+    </div>
+  </header>
+
+  <section class="ahero-in">
+    <span class="accent-line"></span>
+    <h1 class="big">Anggota Aktif <em>Palasena</em></h1>
+    <p class="sub">Bersama, berkarya, dan menjaga alam.</p>
+    <div class="select-wrap">
+      <svg class="ico lead" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4 4.5"/></svg>
+      <select id="angkatan" aria-label="Pilih angkatan"><option value="">Semua Angkatan</option></select>
+      <svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+</div>
+
+<main class="tsection">
+  <div class="tcard">
+    <div class="tbar hide" id="tbar">
+      <button type="button" class="sm btn-ico" id="add"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah Anggota</button>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead><tr>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Nama Lengkap</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l5 8h-3l4 6H6l4-6H7z"/><path d="M12 17v4"/></svg>Nama Rimba</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Jabatan</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>Kelas</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg>NIS</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.2 3-2.2s2.4.6 3 2.2M14 10h4M14 14h4"/></svg>NISN</span></th>
+          <th id="thAksi" class="hide">Aksi</th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="tfoot">
+      <span class="mut" id="info"></span>
+      <div class="pager">
+        <button type="button" class="pg" id="prev" aria-label="Halaman sebelumnya"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="pg cur" id="pgnum">1</span>
+        <button type="button" class="pg" id="next" aria-label="Halaman berikutnya"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/banner.js"></script>
+<script src="/menu.js"></script>
+<script src="/crud.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const JAB={anggota:'Anggota',ketum:'Ketua Umum',sekretaris:'Sekretaris',bendahara:'Bendahara',pembina:'Pembina'};
+let DATA=[],ME=0,CAN_EDIT=false,first=true;
+const PER=10;let page=1;
+
+async function load(){
+  const r=await fetch('/api/anggota');
+  if(r.status===401){location.href='/';return}
+  const d=await r.json();
+  DATA=d.anggota;ME=d.meId;CAN_EDIT=d.canEdit;
+  $('thAksi').classList.toggle('hide',!CAN_EDIT);
+  $('tbar').classList.toggle('hide',!CAN_EDIT);
+  buildAngkatan();render();
+}
+function buildAngkatan(){
+  const sel=$('angkatan'),keep=sel.value;
+  const list=[...new Set(DATA.map(a=>a.angkatan).filter(x=>x!=null))].sort((a,b)=>b-a);
+  sel.textContent='';
+  const all=document.createElement('option');all.value='';all.textContent='Semua Angkatan';sel.append(all);
+  list.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent='Angkatan '+n;sel.append(o)});
+  if(first){sel.value=list.length?String(list[0]):'';first=false}
+  else sel.value=list.map(String).includes(keep)?keep:'';
+}
+function cell(tr,text){const td=document.createElement('td');td.textContent=(text==null||text==='')?'—':text;tr.append(td)}
+function render(){
+  const body=$('tb');body.textContent='';
+  const sel=$('angkatan').value;
+  const view=DATA.filter(a=>!sel||String(a.angkatan)===sel);
+  const total=view.length,pages=Math.max(1,Math.ceil(total/PER));
+  page=Math.min(page,pages);
+  if(!total){
+    const tr=document.createElement('tr');tr.className='empty';
+    const td=document.createElement('td');td.colSpan=CAN_EDIT?7:6;td.textContent='Belum ada data anggota.';
+    tr.append(td);body.append(tr);
+  }
+  view.slice((page-1)*PER,page*PER).forEach(a=>{
+    const tr=document.createElement('tr');
+    cell(tr,a.nama);cell(tr,a.nama_rimba);cell(tr,JAB[a.role]);cell(tr,a.kelas);cell(tr,a.nis);cell(tr,a.nisn);
+    if(CAN_EDIT){
+      const td=document.createElement('td');const box=document.createElement('div');box.className='rowact';
+      const e=document.createElement('button');e.type='button';e.className='sm ghost';e.textContent='Edit';e.onclick=()=>Crud.edit(a,ME,load);
+      box.append(e);
+      if(a.id!==ME){
+        const x=document.createElement('button');x.type='button';x.className='sm danger';x.textContent='Hapus';x.onclick=()=>Crud.remove(a,load);
+        box.append(x);
+      }
+      td.append(box);tr.append(td);
+    }
+    body.append(tr);
+  });
+  const from=total?(page-1)*PER+1:0,to=Math.min(page*PER,total);
+  $('info').textContent='Menampilkan '+from+'–'+to+' dari '+total+' data';
+  $('pgnum').textContent=page;
+  $('prev').disabled=page<=1;$('next').disabled=page>=pages;
+}
+$('prev').onclick=()=>{page--;render()};
+$('next').onclick=()=>{page++;render()};
+$('angkatan').onchange=()=>{page=1;render()};
+$('add').onclick=()=>Crud.add(load);
+load();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+</script></body></html>

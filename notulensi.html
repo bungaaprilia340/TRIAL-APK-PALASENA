@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Oswald:wght@500;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+<title>Notulensi – PALASENA</title></head>
+<body>
+
+<div class="top">
+  <header class="navwrap">
+    <div class="navbar glass">
+      <a class="brandrow" href="/dashboard.html" aria-label="Ke dashboard"><img class="logo-s" src="/logo.png" alt=""><span class="brand-s">PALASENA</span></a>
+      <nav class="nav">
+        <a class="nav-link" href="/anggota.html"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4 4.5"/></svg><span>Anggota</span></a>
+        <a class="nav-link active" href="/notulensi.html"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Notulensi</span></a>
+      </nav>
+      <div class="acts"><button type="button" class="icon-btn" data-theme-btn></button><div id="akunmount" class="akun-wrap"></div></div>
+    </div>
+  </header>
+  <section class="ahero-in">
+    <span class="accent-line"></span>
+    <h1 class="big">Notulensi <em>Forum</em></h1>
+    <p class="sub">Arsip hasil rapat dan forum Palasena.</p>
+    <div class="select-wrap">
+      <svg class="ico lead" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>
+      <select id="fJenis" aria-label="Filter jenis forum"><option value="">Semua Jenis</option></select>
+      <svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+</div>
+
+<main class="tsection">
+  <div class="tcard">
+    <div class="tbar">
+      <input class="search" id="q" type="search" placeholder="Cari nama forum" aria-label="Cari nama forum">
+      <button type="button" class="sm btn-ico hide" id="add"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah Notulensi</button>
+    </div>
+    <div class="tscroll">
+      <table>
+        <thead><tr>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Tanggal</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Forum</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Jenis</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11l-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg>PDF</span></th>
+          <th><span class="th"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>Dibuat oleh</span></th>
+          <th>Aksi</th>
+        </tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="tfoot">
+      <span class="mut" id="info"></span>
+      <div class="pager">
+        <button type="button" class="pg" id="prev" aria-label="Halaman sebelumnya"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="pg cur" id="pgnum">1</span>
+        <button type="button" class="pg" id="next" aria-label="Halaman berikutnya"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="nDlg" class="wide">
+  <form id="nf" class="dlg-in" autocomplete="off">
+    <h2 id="nTitle">Tambah notulensi</h2>
+
+    <div class="fgrid3">
+      <div class="span2"><label>Nama forum</label><input id="nJudul" required maxlength="120" placeholder="contoh: Forum CA"></div>
+      <div><label>Jenis forum</label><select id="nForum"></select></div>
+      <div><label>Hari, tanggal</label><input id="nTgl" type="date" required><div class="hint" id="nHari"></div></div>
+      <div><label>Waktu</label><input id="nWaktu" maxlength="60" placeholder="09.00 WIB – 13.00 WIB"></div>
+      <div><label>Lokasi</label><input id="nLokasi" maxlength="120" placeholder="contoh: Kelas TPM"></div>
+      <div class="full3"><label>Agenda / materi</label><input id="nAgenda" maxlength="300" placeholder="contoh: Perkenalan dan pertemuan pertama CA"></div>
+    </div>
+
+    <div class="sect">Absensi</div>
+    <div class="fgrid">
+      <div class="full"><label>Pembina</label><input id="aPembina" maxlength="200" placeholder="contoh: Fera Indriani"></div>
+      <div class="full"><label>Alumni <span class="mut">(satu nama per baris)</span></label><textarea id="aAlumni" rows="3"></textarea></div>
+    </div>
+    <div id="aRows"></div>
+    <div class="addrow"><select id="aAdd" aria-label="Tambah angkatan"><option value="">+ Tambah angkatan atau calon anggota</option></select></div>
+
+    <div class="sect">Isi notulensi</div>
+    <textarea id="nIsi" rows="14" required spellcheck="true" placeholder="Tulis hasil forum di sini"></textarea>
+    <div class="hint">Tidak ada batas panjang. Awali poin dengan tanda - dan baris berawalan nomor (1. 2. 3.) akan dicetak tebal sebagai judul butir.</div>
+
+    <div class="sect">Dokumentasi</div>
+    <div class="thumbs" id="thumbs"></div>
+    <input id="nFoto" type="file" accept="image/*" multiple>
+    <div class="hint" id="fHint">Foto otomatis dikecilkan agar PDF ringan. Maksimal 12 foto.</div>
+
+    <div class="err" id="nErr"></div>
+    <div class="dlg-actions"><button type="button" class="ghost" id="nCancel">Batal</button><button type="submit" id="nSave">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="nDel">
+  <div class="dlg-in">
+    <h2>Hapus notulensi</h2>
+    <p>Hapus <b id="delName"></b>? Data, foto dokumentasi, dan PDF-nya dihapus permanen dan tidak bisa dikembalikan.</p>
+    <div class="err" id="dErr"></div>
+    <div class="dlg-actions"><button type="button" class="ghost" id="dCancel">Batal</button><button type="button" class="danger-fill" id="dOk">Hapus</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/banner.js"></script>
+<script src="/menu.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+let DATA=[],CAN=false,FORUM=[],editing=null,delTarget=null,built=false,photoCount=0;
+const PER=10,MAX_FOTO=12;let page=1;
+const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const fmtSize=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let tt;function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500)}
+const json=(url,method,body)=>fetch(url,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+
+async function load(){
+  const r=await fetch('/api/notulensi');
+  if(r.status===401){location.href='/';return}
+  const d=await r.json();
+  DATA=d.notulensi;CAN=d.canManage;FORUM=d.forum;
+  if(!built){
+    FORUM.forEach(f=>{[$('fJenis'),$('nForum')].forEach(s=>{const o=el('option',null,f);o.value=f;s.append(o)})});
+    for(let n=18;n<=25;n++){const o=el('option',null,'Angkatan '+n);o.value='Angkatan '+n;$('aAdd').append(o)}
+    const c=el('option',null,'Calon Anggota');c.value='Calon Anggota';$('aAdd').append(c);
+    built=true;
+  }
+  $('add').classList.toggle('hide',!CAN);
+  render();
+}
+
+function render(){
+  const body=$('tb');body.textContent='';
+  const q=$('q').value.trim().toLowerCase(),jenis=$('fJenis').value;
+  const view=DATA.filter(n=>(!jenis||n.forum===jenis)&&(!q||n.judul.toLowerCase().includes(q)||(n.agenda||'').toLowerCase().includes(q)));
+  const total=view.length,pages=Math.max(1,Math.ceil(total/PER));
+  page=Math.min(page,pages);
+  if(!total){const tr=el('tr','empty'),td=el('td',null,DATA.length?'Tidak ada notulensi yang cocok.':'Belum ada notulensi.');td.colSpan=6;tr.append(td);body.append(tr)}
+  view.slice((page-1)*PER,page*PER).forEach(n=>{
+    const tr=document.createElement('tr');
+    tr.append(el('td',null,fmtDate(n.tanggal)));
+    const t=el('td');const jd=el('div',null,n.judul);jd.style.fontWeight='700';t.append(jd);
+    if(n.agenda)t.append(el('div','sub2',n.agenda));
+    tr.append(t,el('td',null,n.forum));
+    const f=el('td');f.append(el('div','fname',n.file_name));
+    f.append(el('div','sub2',fmtSize(n.file_size)+(n.jml_foto?' · '+n.jml_foto+' foto':'')));tr.append(f);
+    tr.append(el('td',null,n.pengunggah||'—'));
+    const a=el('td'),box=el('div','rowact');
+    if(n.inline){const v=el('a','btn-a','Lihat');v.href='/api/notulensi/'+n.id+'/file?inline=1';v.target='_blank';v.rel='noopener';box.append(v)}
+    const u=el('a','btn-a','Unduh');u.href='/api/notulensi/'+n.id+'/file';box.append(u);
+    const s=el('button','sm ghost','Bagikan');s.type='button';s.onclick=()=>share(n,s);box.append(s);
+    if(CAN){
+      if(n.dari_form){const e=el('button','sm ghost','Edit');e.type='button';e.onclick=()=>openForm(n);box.append(e)}
+      const x=el('button','sm danger','Hapus');x.type='button';x.onclick=()=>openDel(n);box.append(x);
+    }
+    a.append(box);tr.append(a);body.append(tr);
+  });
+  const from=total?(page-1)*PER+1:0,to=Math.min(page*PER,total);
+  $('info').textContent='Menampilkan '+from+'–'+to+' dari '+total+' data';
+  $('pgnum').textContent=page;$('prev').disabled=page<=1;$('next').disabled=page>=pages;
+}
+$('prev').onclick=()=>{page--;render()};
+$('next').onclick=()=>{page++;render()};
+$('q').oninput=()=>{page=1;render()};
+$('fJenis').onchange=()=>{page=1;render()};
+
+/* ---- Bagikan PDF ke grup (WhatsApp dll.) ---- */
+async function share(n,btn){
+  btn.disabled=true;
+  try{
+    const r=await fetch('/api/notulensi/'+n.id+'/file');
+    const file=new File([await r.blob()],n.file_name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:n.judul,text:'Notulensi '+n.judul+' – '+fmtDate(n.tanggal)});
+      btn.disabled=false;return;
+    }
+  }catch(e){if(e&&e.name==='AbortError'){btn.disabled=false;return}}
+  btn.disabled=false;
+  location.href='/api/notulensi/'+n.id+'/file';
+  toast('Browser ini belum bisa berbagi langsung. PDF diunduh, silakan kirim manual ke grup.');
+}
+
+/* ---- Absensi ---- */
+function syncAdd(){
+  const used=[...document.querySelectorAll('#aRows .arow')].map(r=>r.dataset.label);
+  [...$('aAdd').options].forEach(o=>{if(o.value)o.disabled=used.includes(o.value)});
+}
+async function loadFromMembers(label,ta){
+  const num=Number(label.replace('Angkatan ',''));
+  const r=await fetch('/api/anggota');if(!r.ok){toast('Gagal memuat data anggota');return}
+  const list=(await r.json()).anggota.filter(a=>a.angkatan===num);
+  if(!list.length){toast('Belum ada data anggota aktif untuk '+label);return}
+  if(ta.value.trim()&&!confirm('Ganti isi daftar '+label+' dengan data anggota?'))return;
+  ta.value=list.map(a=>a.nama+(a.nama_rimba?' / '+a.nama_rimba:'')+(a.kelas?' ('+a.kelas+')':'')).join('\n');
+}
+function addRow(label,names){
+  const wrap=el('div','arow');wrap.dataset.label=label;
+  const ta=document.createElement('textarea');ta.rows=4;ta.value=names||'';ta.placeholder='Satu nama per baris';
+  const h=el('div','arow-h');h.append(el('b',null,label));
+  const acts=el('div','acts');
+  if(/^Angkatan \d+$/.test(label)){const b=el('button','sm ghost','Muat dari data anggota');b.type='button';b.onclick=()=>loadFromMembers(label,ta);acts.append(b)}
+  const del=el('button','sm danger','Hapus');del.type='button';del.onclick=()=>{wrap.remove();syncAdd()};acts.append(del);
+  h.append(acts);wrap.append(h,ta);$('aRows').append(wrap);syncAdd();
+}
+$('aAdd').onchange=()=>{const v=$('aAdd').value;if(v)addRow(v,'');$('aAdd').value=''};
+function collectAbsensi(){
+  const out=[];
+  if($('aPembina').value.trim())out.push({label:'Pembina',names:$('aPembina').value});
+  if($('aAlumni').value.trim())out.push({label:'Alumni',names:$('aAlumni').value});
+  document.querySelectorAll('#aRows .arow').forEach(r=>{const v=r.querySelector('textarea').value;if(v.trim())out.push({label:r.dataset.label,names:v})});
+  return out;
+}
+
+/* ---- Foto dokumentasi ---- */
+const X_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function renderThumbs(ids,nid){
+  const box=$('thumbs');box.textContent='';photoCount=ids.length;
+  ids.forEach(fid=>{
+    const t=el('div','thumb'),im=document.createElement('img');
+    im.src='/api/notulensi/'+nid+'/foto/'+fid;im.alt='Dokumentasi';
+    const x=el('button','x');x.type='button';x.setAttribute('aria-label','Hapus foto');x.innerHTML=X_SVG;
+    x.onclick=async()=>{
+      if(!confirm('Hapus foto ini dari dokumentasi? PDF akan dibuat ulang.'))return;
+      x.disabled=true;
+      const r=await fetch('/api/notulensi/'+nid+'/foto/'+fid,{method:'DELETE'});
+      if(r.ok){const dd=await r.json().catch(()=>({}));t.remove();photoCount--;load();if(dd.warning)toast(dd.warning)}else{x.disabled=false;$('nErr').textContent='Gagal menghapus foto'}
+    };
+    t.append(im,x);box.append(t);
+  });
+}
+$('nFoto').onchange=()=>{
+  const n=$('nFoto').files.length;
+  $('fHint').textContent=n?n+' foto dipilih. Foto otomatis dikecilkan agar PDF ringan.':'Foto otomatis dikecilkan agar PDF ringan. Maksimal 12 foto.';
+};
+async function compress(file){                 // kecilkan foto (maks 1200px, JPEG) sebelum diunggah
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const s=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+    return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('x')),'image/jpeg',.72));
+  }finally{URL.revokeObjectURL(url)}
+}
+
+/* ---- Tambah / Edit ---- */
+$('nTgl').onchange=()=>{const v=$('nTgl').value;$('nHari').textContent=v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long'}):''};
+function resetForm(){
+  ['nJudul','nWaktu','nLokasi','nAgenda','aPembina','aAlumni','nIsi'].forEach(i=>$(i).value='');
+  $('nForum').value=FORUM[0];$('nTgl').value=today();$('nTgl').onchange();
+  $('aRows').textContent='';syncAdd();$('thumbs').textContent='';photoCount=0;
+  $('nFoto').value='';$('nFoto').onchange();$('nErr').textContent='';
+}
+async function openForm(n){
+  resetForm();editing=n||null;
+  $('nTitle').textContent=n?'Edit notulensi':'Tambah notulensi';
+  if(n){
+    const r=await fetch('/api/notulensi/'+n.id);
+    if(!r.ok){toast('Gagal memuat notulensi');return}
+    const d=await r.json();
+    $('nJudul').value=d.judul;$('nForum').value=d.forum;$('nTgl').value=d.tanggal;$('nTgl').onchange();
+    $('nWaktu').value=d.waktu||'';$('nLokasi').value=d.lokasi||'';$('nAgenda').value=d.agenda||'';$('nIsi').value=d.isi||'';
+    d.absensi.forEach(a=>{if(a.label==='Pembina')$('aPembina').value=a.names;else if(a.label==='Alumni')$('aAlumni').value=a.names;else addRow(a.label,a.names)});
+    renderThumbs(d.fotos,n.id);
+  }
+  $('nDlg').showModal();
+}
+$('add').onclick=()=>openForm(null);
+$('nCancel').onclick=()=>$('nDlg').close();
+$('nDlg').addEventListener('click',e=>{if(e.target===$('nDlg'))$('nDlg').close()});
+$('nf').onsubmit=async e=>{
+  e.preventDefault();$('nErr').textContent='';
+  const files=[...$('nFoto').files];
+  if(photoCount+files.length>MAX_FOTO){$('nErr').textContent='Maksimal '+MAX_FOTO+' foto dokumentasi';return}
+  const body={judul:$('nJudul').value,forum:$('nForum').value,tanggal:$('nTgl').value,waktu:$('nWaktu').value,lokasi:$('nLokasi').value,agenda:$('nAgenda').value,isi:$('nIsi').value,absensi:collectAbsensi()};
+  const btn=$('nSave');btn.disabled=true;
+  try{
+    btn.textContent='Menyimpan';
+    const r=editing?await json('/api/notulensi/'+editing.id,'PATCH',body):await json('/api/notulensi','POST',body);
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){$('nErr').textContent=d.error||'Gagal menyimpan';return}
+    const id=editing?editing.id:d.id;
+    if(!editing)editing={id};           // jika foto gagal & dicoba lagi, jangan buat notulensi ganda
+    let failed=0;
+    for(let i=0;i<files.length;i++){
+      btn.textContent='Foto '+(i+1)+' dari '+files.length;
+      try{
+        const blob=await compress(files[i]);
+        const r2=await fetch('/api/notulensi/'+id+'/foto',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob});
+        if(!r2.ok)failed++;else photoCount++;
+      }catch(err){failed++}
+    }
+    if(files.length){
+      btn.textContent='Membuat PDF';
+      const rp=await fetch('/api/notulensi/'+id+'/pdf',{method:'POST'});
+      if(!rp.ok){const dp=await rp.json().catch(()=>({}));load();$('nErr').textContent=dp.error||'Gagal membuat PDF';return}
+    }
+    load();
+    if(failed){$('nErr').textContent=failed+' foto gagal diunggah (format tidak didukung atau terlalu besar). Notulensi sudah tersimpan, coba pilih ulang fotonya.';$('nFoto').value='';$('nFoto').onchange();return}
+    $('nDlg').close();toast('Tersimpan. PDF notulensi sudah dibuat dan siap dibagikan.');
+  }catch(err){$('nErr').textContent='Koneksi bermasalah, coba lagi'}
+  finally{btn.disabled=false;btn.textContent='Simpan'}
+};
+
+/* ---- Hapus ---- */
+function openDel(n){delTarget=n;$('delName').textContent=n.judul;$('dErr').textContent='';$('nDel').showModal()}
+$('dCancel').onclick=()=>$('nDel').close();
+$('nDel').addEventListener('click',e=>{if(e.target===$('nDel'))$('nDel').close()});
+$('dOk').onclick=async()=>{
+  const r=await fetch('/api/notulensi/'+delTarget.id,{method:'DELETE'});
+  const d=await r.json();
+  if(r.ok){$('nDel').close();load()}else $('dErr').textContent=d.error||'Gagal menghapus';
+};
+
+load();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+</script></body></html>
